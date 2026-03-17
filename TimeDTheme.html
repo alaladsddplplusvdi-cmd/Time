@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секундомер • Dark</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #121212;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .container {
+            background: #1e1e1e;
+            border-radius: 32px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7), inset 0 0 0 1px #333;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        .display {
+            background: #0f0f0f;
+            border-radius: 60px;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #444;
+        }
+        .time {
+            font-family: 'Courier New', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #00ff99;
+            text-shadow: 0 0 8px #00ff9966;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            flex: 1;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 0;
+            color: #e0e0e0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0f0f0f;
+            transition: 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #0f0f0f;
+        }
+        .btn:hover {
+            background: #3a3a3a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Секундомер</h2>
+        <div class="display">
+            <div class="time" id="time">00:00:00</div>
+        </div>
+        <div class="buttons">
+            <button class="btn" id="startBtn">Старт</button>
+            <button class="btn" id="stopBtn">Стоп</button>
+            <button class="btn" id="resetBtn">Сброс</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            let elapsed = 0; // секунды
+            let interval = null;
+            const timeDisplay = document.getElementById('time');
+
+            function formatTime(sec) {
+                const h = Math.floor(sec / 3600);
+                const m = Math.floor((sec % 3600) / 60);
+                const s = sec % 60;
+                return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            }
+
+            function updateDisplay() {
+                timeDisplay.textContent = formatTime(elapsed);
+            }
+
+            document.getElementById('startBtn').addEventListener('click', () => {
+                if (interval) return;
+                interval = setInterval(() => {
+                    elapsed++;
+                    updateDisplay();
+                }, 1000);
+            });
+
+            document.getElementById('stopBtn').addEventListener('click', () => {
+                if (interval) {
+                    clearInterval(interval);
+                    interval = null;
+                }
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                if (interval) {
+                    clearInterval(interval);
+                    interval = null;
+                }
+                elapsed = 0;
+                updateDisplay();
+            });
+
+            updateDisplay();
+        })();
+    </script>
+</body>
+</html>
